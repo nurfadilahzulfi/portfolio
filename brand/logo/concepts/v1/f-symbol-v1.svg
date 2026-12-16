@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Nur Fadilah Zulfi: Putar</title>
+  <g fill="#111111">
+    <path transform="translate(1.27 1.27) scale(0.5682)" d="M40 40L103.34 40L168 152L168 40L216 40L216 216L152.66 216L88 104L88 216L40 216Z"/>
+    <path transform="translate(132 132) rotate(90 50 50) translate(-22.73 -22.73) scale(0.5682)" d="M40 40L103.34 40L168 152L168 40L216 40L216 216L152.66 216L88 104L88 216L40 216Z"/>
+  </g>
+</svg>

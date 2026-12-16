@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { Logo, LogoSymbol } from "@/components/logo";
 import { SiteDock } from "@/components/site-dock";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/content/profile";
@@ -20,8 +21,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
     // so the header itself must sit above the page content.
     <header className="relative z-50 px-4 pt-4" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-        <Link href={`/${locale}`} className="text-base font-bold tracking-tight text-gray-900 dark:text-gray-50">
-          {profile.name}
+        {/* Full logo from sm up; on phones only the symbol, so the language and theme controls still fit. */}
+        <Link href={`/${locale}`} className="shrink-0 text-foreground">
+          <LogoSymbol title={profile.name} className="h-8 w-auto sm:hidden" />
+          <Logo title={profile.name} className="hidden h-7 w-auto sm:block" />
         </Link>
         {/* Top-center of the page on desktop (scrolls with it); fixed bottom-right on phones. */}
         <SiteDock locale={locale} nav={nav} />

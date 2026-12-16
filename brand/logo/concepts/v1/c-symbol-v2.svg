@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Nur Fadilah Zulfi: Piksel</title>
+  <g fill="#111111">
+    <rect x="31" y="31" width="34" height="34"/>
+    <rect x="191" y="31" width="34" height="34"/>
+    <rect x="31" y="71" width="34" height="34"/>
+    <rect x="191" y="71" width="34" height="34"/>
+    <rect x="31" y="111" width="34" height="34"/>
+    <rect x="191" y="111" width="34" height="34"/>
+    <rect x="31" y="151" width="34" height="34"/>
+    <rect x="191" y="151" width="34" height="34"/>
+    <rect x="31" y="191" width="34" height="34"/>
+    <rect x="191" y="191" width="34" height="34"/>
+    <rect x="71" y="71" width="34" height="34"/>
+    <rect x="151" y="151" width="34" height="34"/>
+    <circle cx="128" cy="128" r="18"/>
+  </g>
+</svg>

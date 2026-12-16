@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Nur Fadilah Zulfi</title>
+  <style>
+    .arch { fill: #171717; }
+    @media (prefers-color-scheme: dark) { .arch { fill: #EDEDED; } }
+  </style>
+  <g transform="translate(-29.31 -29.31) scale(1.229)">
+    <path class="arch" d="M28 228V128A100 100 0 0 1 228 128V228H188V128A60 60 0 0 0 68 128V228Z"/>
+    <path fill="#E4572E" d="M88 228A40 40 0 0 1 168 228Z"/>
+  </g>
+</svg>

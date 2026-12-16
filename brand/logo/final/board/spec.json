@@ -1,0 +1,34 @@
+{
+  "brand": "Nur Fadilah Zulfi",
+  "tagline": "Software & AI Engineer",
+  "brief": "Identitas pribadi untuk portofolio bilingual (ID/EN) seorang Software & AI Engineer dan IT Specialist. Harus tenang dan presisi seperti situsnya yang monokrom, tapi tetap personal, bukan logo teknologi generik.",
+  "adjectives": ["tenang", "presisi", "hangat", "jujur"],
+  "criteria": "Berhasil jika: terbaca di 16 px, bekerja dalam satu warna, menyatu dengan situs monokrom, dan punya cerita yang hanya milik pemiliknya.",
+  "mockups": ["website", "favicon-tab", "social", "business-card", "readme", "app-icon"],
+  "nav": ["Beranda", "Profil", "Proyek"],
+  "brand_color": "#E4572E",
+  "tile_color": "#171717",
+  "greyscale": false,
+  "final": true,
+  "designer": "Claude (logo-design skill)",
+  "concepts": [
+    {
+      "name": "Fajar",
+      "symbol": "../fajar-symbol.svg",
+      "lockup": "../fajar-horizontal.svg",
+      "stacked": "../fajar-stacked.svg",
+      "symbol_on_tile": "../fajar-symbol-dark.svg",
+      "stacked_on_tile": "../fajar-stacked-dark.svg",
+      "symbol_on_dark": "../fajar-symbol-dark.svg",
+      "lockup_on_dark": "../fajar-horizontal-dark.svg",
+      "stacked_on_dark": "../fajar-stacked-dark.svg",
+      "idea": "Huruf n kecil sebagai gerbang, dengan matahari terbit di dalamnya: Nur, cahaya.",
+      "rationale": [
+        "Maknanya lahir dari nama sendiri, bukan dari klise teknologi (kurung kurawal, terminal, jaringan saraf).",
+        "Dua warna saja: tinta situs #171717 dan jingga fajar #E4572E, kontras ≥3:1 di latar terang dan gelap.",
+        "Nama berdiri di garis cakrawala yang sama dengan matahari; Geist SemiBold, font situs itu sendiri."
+      ]
+    }
+  ],
+  "recommendation": "Fajar: gerbang yang terbuka dan cahaya yang baru terbit, untuk portofolio yang mengundang orang masuk."
+}

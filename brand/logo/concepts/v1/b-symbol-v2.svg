@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Nur Fadilah Zulfi: Sambung</title>
+  <g transform="translate(0 24)">
+    <g fill="none" stroke="#111111" stroke-width="24">
+      <path d="M28 184V112A30 30 0 0 1 88 112V184"/>
+      <path d="M140 184V60A24 24 0 0 1 164 36H184"/>
+    </g>
+    <g fill="#111111">
+      <rect x="116" y="72" width="124" height="24"/>
+      <polygon points="212,96 240,96 200,160 172,160"/>
+      <rect x="172" y="160" width="68" height="24"/>
+    </g>
+  </g>
+</svg>
