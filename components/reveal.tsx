@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ElementType, ReactNode } from "react";
 
-type RevealTag = "div" | "section" | "aside" | "article" | "li" | "p" | "h1" | "dl";
+type RevealTag = "div" | "section" | "aside" | "article" | "li" | "p" | "h1" | "h2" | "dl";
 
 type RevealProps = {
   children: ReactNode;

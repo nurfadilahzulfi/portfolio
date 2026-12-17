@@ -10,6 +10,10 @@ export type Project = {
   tech: string[];
   // Gambar di public/, misalnya "/projects/nama-proyek.jpg"
   cover?: string;
+  // Isi kalau proyek ini tampil di "Proyek pilihan" halaman utama (urutannya ikut daftar ini).
+  // image: screenshot yang paling menjelaskan isi aplikasinya; summary: satu kalimat pendek;
+  // tech: 3–4 teknologi yang paling mewakili.
+  featured?: { kind: Localized; image: string; summary: Localized; tech: string[] };
   links?: { repo?: string; demo?: string };
   // Isi dokumentasi. Pisahkan paragraf di dalam body dengan baris kosong (\n\n).
   sections: { heading: Localized; body: Localized }[];
@@ -63,6 +67,15 @@ export const projects: Project[] = [
       "k6",
     ],
     cover: "/projects/hris/login.jpg",
+    featured: {
+      kind: { id: "Aplikasi web", en: "Web app" },
+      image: "/projects/hris/dashboard.jpg",
+      summary: {
+        id: "Data karyawan, absensi dari mesin finger, cuti, lembur, payroll, dan PPh 21 dalam satu aplikasi.",
+        en: "Employee records, attendance from the fingerprint terminals, leave, overtime, payroll, and income tax in one app.",
+      },
+      tech: ["Django REST Framework", "React", "PostgreSQL", "Celery"],
+    },
     links: { demo: "https://hris.tanimas.my.id" },
     sections: [
       {
@@ -182,6 +195,15 @@ export const projects: Project[] = [
       "xUnit",
     ],
     cover: "/projects/it-inventory/login.jpg",
+    featured: {
+      kind: { id: "Aplikasi web", en: "Web app" },
+      image: "/projects/it-inventory/dashboard.jpg",
+      summary: {
+        id: "Menarik dokumen persediaan dari SAP Business One, mengecek data pabeannya, lalu menyiapkannya untuk INSW.",
+        en: "Pulls inventory documents from SAP Business One, checks their customs data, and prepares them for INSW.",
+      },
+      tech: [".NET 10", "React", "SAP Business One", "INSW API"],
+    },
     links: { demo: "https://it-inventory.tanimas.my.id" },
     sections: [
       {
@@ -277,6 +299,15 @@ export const projects: Project[] = [
       "MSTest",
     ],
     cover: "/projects/weighbridge/login.jpg",
+    featured: {
+      kind: { id: "Aplikasi desktop", en: "Desktop app" },
+      image: "/projects/weighbridge/timbang-keluar.jpg",
+      summary: {
+        id: "Jembatan timbang yang membaca berat langsung dari timbangan dan membuat GRPO atau Delivery di SAP.",
+        en: "A truck scale app that reads the weight straight from the scale and creates GRPOs or Deliveries in SAP.",
+      },
+      tech: ["C#", "Windows Forms", "SAP B1 DI API", "SAP HANA"],
+    },
     sections: [
       {
         heading: { id: "Latar belakang", en: "Background" },

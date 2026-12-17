@@ -40,7 +40,7 @@ export function SiteDock({ locale, nav }: SiteDockProps) {
   };
 
   const iconClass = (active = false) =>
-    cn("h-full w-full", active ? "text-red-500" : "text-neutral-500 dark:text-neutral-300");
+    cn("h-full w-full", active ? "text-dawn" : "text-neutral-500 dark:text-neutral-300");
 
   const pages = [
     { path: "", title: nav.home, Icon: IconHome },
@@ -79,12 +79,12 @@ export function SiteDock({ locale, nav }: SiteDockProps) {
   ];
 
   return (
+    // Phones only: from md up the header shows the text menu (SiteNav) instead.
     <FloatingDock
       items={items}
-      position="top"
+      showDesktop={false}
       mobilePosition="bottom"
       menuLabel={nav.menu}
-      desktopClassName="absolute top-4 left-1/2 z-50 -translate-x-1/2 border border-gray-200 shadow-sm dark:border-white/10"
       mobileClassName="fixed right-4 bottom-4 z-50 rounded-full border border-gray-200 shadow-lg dark:border-white/10"
     />
   );

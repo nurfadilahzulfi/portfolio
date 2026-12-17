@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ClickSounds } from "@/components/click-sounds";
 import { ForgeSplash } from "@/components/forge-splash";
 import { InlineScript } from "@/components/inline-script";
@@ -22,6 +22,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Only ever one italic word per headline on the home page, set as emphasis.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -40,7 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -18,8 +18,25 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* The sun in the Fajar logo. Plain dawn is for large type and marks; small
+     text uses dawn-deep on light grounds and dawn-soft on dark ones. */
+  --color-dawn: #e4572e;
+  --color-dawn-deep: #b5401c;
+  --color-dawn-soft: #f0805f;
+  /* The near black the home page settles into below the hero, in both themes. */
+  --color-ink: #0c0b0a;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+/* Film grain laid over the home page so its flat grounds have some tooth.
+   Fixed to the viewport, so it is one screen of texture however long the page is. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.45;
 }
 
 /* Page still scrolls by wheel, touch and keyboard; only the bar is hidden. */

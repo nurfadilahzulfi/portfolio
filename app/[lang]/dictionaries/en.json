@@ -15,6 +15,8 @@
     "label": "Dark mode"
   },
   "nav": {
+    "label": "Main navigation",
+    "contact": "Contact",
     "menu": "Open menu",
     "home": "Home",
     "profile": "Profile",
@@ -56,21 +58,46 @@
     "gallery": "Screenshots"
   },
   "about": {
-    "eyebrow": "WHO I AM",
-    "photoAlt": "A workspace overlooking the sea at sunset",
-    "stats": {
-      "position": { "value": "IT Specialist Staff", "label": "at Tanimas Group" },
-      "fields": { "value": "Software", "label": "AI & Data" },
-      "featured": { "value": "AI", "label": "Engineer" },
-      "secondary": { "value": "Data", "label": "Scientist" }
-    },
-    "headline": "Building Software and AI That Turn Data into Decisions.",
     "paragraphs": [
       "I'm currently an IT Specialist Staff at Tanimas Group. My work spans software engineering, artificial intelligence, and data science.",
       "From building applications to training models and analyzing data, I focus on solutions that are practical, measurable, and easy to maintain."
     ],
-    "role": "Software & AI Engineer | Data Scientist",
-    "ctaQuestion": "Have a project or idea you'd like to build together?",
-    "ctaButton": "LET'S COLLABORATE"
+    "role": "Software & AI Engineer | Data Scientist"
+  },
+  "home": {
+    "eyebrow": "Software & AI Engineer · Data Scientist",
+    "headline": [
+      { "lead": "Behind every piece of data, there is a", "emphasis": "story." },
+      { "lead": "Behind every technology, there is a chance to change the", "emphasis": "future." }
+    ],
+    "intro": "I believe technology is not just about what can be built, but about the change it can create. Through software, data, and artificial intelligence, I work to turn ideas into solutions and complexity into something meaningful.",
+    "photoAlt": "Nur Fadilah Zulfi at the thesis defense, wearing a Politeknik Negeri Lhokseumawe sash",
+    "photoCaption": "Nur Fadilah Zulfi · S.Tr.Kom",
+    "facts": {
+      "now": "Currently",
+      "field": { "label": "Field", "value": "Software, AI & data science" },
+      "education": { "label": "Education", "value": "Informatics Engineering (D4), PNL" }
+    },
+    "proof": {
+      "kicker": "HRIS · Load test, 100 users",
+      "headline": { "lead": "From 19.9 seconds to", "emphasis": "52 milliseconds." },
+      "body": "The median load time of the employee pages, after reusing database connections and relaxing each service's CPU limits. The backend is covered by 541 automated tests.",
+      "link": "Read the HRIS write-up"
+    },
+    "projects": {
+      "headline": { "lead": "Selected", "emphasis": "work." },
+      "all": "All projects"
+    },
+    "journey": {
+      "headline": { "lead": "So", "emphasis": "far." }
+    },
+    "tools": {
+      "headline": { "lead": "The", "emphasis": "toolkit." }
+    },
+    "closing": {
+      "headline": { "lead": "Have an idea worth", "emphasis": "building?" },
+      "body": "Tell me about the problem, and I'll help you find the solution that makes the most sense.",
+      "cta": "Let's work together"
+    }
   }
 }

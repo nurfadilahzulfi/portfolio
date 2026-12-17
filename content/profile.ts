@@ -28,9 +28,7 @@ export const profile = {
   email: "nurfadilahzulfi@gmail.com",
   position: "IT Specialist Staff",
   company: "Tanimas Group",
-  // Gambar di hero halaman utama.
-  photo: "/images/hero.jpg",
-  // Foto profil di halaman Profil (rasio 4:5).
+  // Foto profil di halaman utama dan halaman Profil (rasio 4:5).
   avatar: "/images/profile.jpg",
   socials: [
     {
@@ -100,6 +98,25 @@ export const profile = {
   ] as Experience[],
   // Bagian Keahlian di halaman Profil baru muncul kalau ada isinya.
   skills: [] as string[],
+  // "Alat kerja" di halaman utama: teknologi yang benar-benar dipakai di proyek, per kelompok.
+  stack: [
+    {
+      label: { id: "Backend", en: "Backend" },
+      items: ["Django REST Framework", "ASP.NET Core", "C# Windows Forms", "Celery", "Docker Compose"],
+    },
+    {
+      label: { id: "Frontend", en: "Frontend" },
+      items: ["React", "TypeScript", "Vite", "Vue.js", "Next.js"],
+    },
+    {
+      label: { id: "Data & AI", en: "Data & AI" },
+      items: ["Fine-tuning LLM (Qwen3 8B, LoRA)", "Ollama", "PostgreSQL", "SAP HANA"],
+    },
+    {
+      label: { id: "Integrasi", en: "Integrations" },
+      items: ["SAP Business One (DI API, Service Layer)", "INSW API", "Hikvision ISAPI"],
+    },
+  ] as { label: Localized; items: string[] }[],
   education: [
     {
       school: "Politeknik Negeri Lhokseumawe",

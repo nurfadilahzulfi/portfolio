@@ -52,7 +52,7 @@ export default async function ProfilePage() {
           >
             {profile.name}
           </Reveal>
-          <Reveal as="p" index={2} className="mt-3 font-semibold text-red-500 sm:text-lg">
+          <Reveal as="p" index={2} className="mt-3 font-semibold text-dawn-deep dark:text-dawn-soft sm:text-lg">
             {dict.about.role}
           </Reveal>
 
@@ -85,7 +85,7 @@ export default async function ProfilePage() {
                     <dd className="mt-1 font-medium">
                       <a
                         href={`mailto:${profile.email}`}
-                        className="break-all text-gray-900 underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-red-500 dark:text-gray-50 dark:decoration-white/30"
+                        className="break-all text-gray-900 underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-dawn dark:text-gray-50 dark:decoration-white/30"
                       >
                         {profile.email}
                       </a>
@@ -152,7 +152,7 @@ export default async function ProfilePage() {
                               {job.type[locale]}
                             </span>
                           )}
-                          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600 dark:bg-red-500/15 dark:text-red-300">
+                          <span className="rounded-full bg-dawn/10 px-3 py-1 text-xs font-semibold text-dawn-deep dark:bg-dawn/15 dark:text-dawn-soft">
                             {job.period[locale]}
                           </span>
                         </div>
@@ -166,7 +166,7 @@ export default async function ProfilePage() {
                         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                           {job.highlights.map((highlight) => (
                             <li key={highlight.en} className="flex gap-3">
-                              <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
+                              <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-dawn" aria-hidden="true" />
                               {highlight[locale]}
                             </li>
                           ))}
@@ -187,7 +187,7 @@ export default async function ProfilePage() {
                       {profile.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700 transition-colors hover:border-red-300 hover:text-red-600 dark:border-white/10 dark:bg-neutral-900 dark:text-gray-200 dark:hover:border-red-400/50 dark:hover:text-red-300"
+                          className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700 transition-colors hover:border-dawn/40 hover:text-dawn-deep dark:border-white/10 dark:bg-neutral-900 dark:text-gray-200 dark:hover:border-dawn/50 dark:hover:text-dawn-soft"
                         >
                           {skill}
                         </li>
@@ -217,7 +217,7 @@ export default async function ProfilePage() {
                             <p className="font-semibold text-gray-900 dark:text-gray-50">{item.school}</p>
                             <p className="text-sm text-gray-600 dark:text-gray-300">{item.program[locale]}</p>
                           </div>
-                          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600 dark:bg-red-500/15 dark:text-red-300">
+                          <span className="rounded-full bg-dawn/10 px-3 py-1 text-xs font-semibold text-dawn-deep dark:bg-dawn/15 dark:text-dawn-soft">
                             {item.period}
                           </span>
                         </div>

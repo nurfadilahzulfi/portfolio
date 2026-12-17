@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FlagGB, FlagID } from "@/components/flags";
+import { NavIndicatorGroup, NavIndicatorLine, useNavIndicator } from "@/components/nav-indicator";
 import { localeCookie, locales, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const flags = { id: FlagID, en: FlagGB } satisfies Record<Locale, unknown>;
 
 // Read by proxy.ts so a returning visitor lands on the language they picked.
 function rememberLocale(locale: Locale) {
@@ -19,8 +17,17 @@ type LanguageSwitcherProps = {
   names: Record<Locale, string>;
 };
 
-export function LanguageSwitcher({ current, label, names }: LanguageSwitcherProps) {
+export function LanguageSwitcher(props: LanguageSwitcherProps) {
+  return (
+    <NavIndicatorGroup>
+      <LanguageLinks {...props} />
+    </NavIndicatorGroup>
+  );
+}
+
+function LanguageLinks({ current, label, names }: LanguageSwitcherProps) {
   const pathname = usePathname();
+  const { shownKey, pointed, itemProps, rowProps } = useNavIndicator(current);
 
   // Swap only the first path segment so /id/projects becomes /en/projects.
   const hrefFor = (locale: Locale) => {
@@ -29,9 +36,8 @@ export function LanguageSwitcher({ current, label, names }: LanguageSwitcherProp
   };
 
   return (
-    <nav aria-label={label} className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 dark:border-white/10 dark:bg-neutral-900">
+    <nav aria-label={label} className="flex items-center text-sm font-semibold" {...rowProps}>
       {locales.map((locale) => {
-        const Flag = flags[locale];
         const active = locale === current;
         return (
           <Link
@@ -44,14 +50,15 @@ export function LanguageSwitcher({ current, label, names }: LanguageSwitcherProp
             aria-current={active ? "true" : undefined}
             onClick={() => rememberLocale(locale)}
             className={cn(
-              "flex min-h-9 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white",
-              active
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
+              "relative flex min-h-11 min-w-9 items-center justify-center px-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white",
+              active || locale === pointed
+                ? "text-gray-900 dark:text-white"
+                : "text-stone-600 dark:text-stone-400"
             )}
+            {...itemProps(locale)}
           >
-            <Flag className="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10" />
-            <span>{locale.toUpperCase()}</span>
+            {locale.toUpperCase()}
+            {shownKey === locale && <NavIndicatorLine className="inset-x-1.5" />}
           </Link>
         );
       })}

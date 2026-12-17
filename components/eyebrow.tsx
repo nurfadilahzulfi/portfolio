@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <p className={cn("flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300", className)}>
-      <span className="text-xl text-red-500" aria-hidden="true">
+      <span className="text-xl text-dawn" aria-hidden="true">
         ✱
       </span>
       {children}

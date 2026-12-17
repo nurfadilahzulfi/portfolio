@@ -35,11 +35,11 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-pressed={isDark}
       title={label}
       onClick={() => setTheme(!isDark)}
-      className="flex size-11 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/10 dark:bg-neutral-900 dark:text-gray-300 dark:hover:bg-neutral-800 dark:hover:text-white dark:focus-visible:outline-white"
+      className="flex size-11 items-center justify-center rounded-full border border-stone-200 text-gray-900 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/15 dark:text-gray-50 dark:hover:bg-white/10 dark:focus-visible:outline-white"
     >
       {/* Icons switch via CSS so the right one shows before hydration. */}
-      <Moon className="size-5 dark:hidden" aria-hidden="true" />
-      <Sun className="hidden size-5 dark:block" aria-hidden="true" />
+      <Moon className="size-[18px] dark:hidden" strokeWidth={1.5} aria-hidden="true" />
+      <Sun className="hidden size-[18px] dark:block" strokeWidth={1.5} aria-hidden="true" />
     </button>
   );
 }

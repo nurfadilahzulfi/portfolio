@@ -74,6 +74,7 @@ export const FloatingDock = ({
   position = "bottom",
   mobilePosition = position,
   menuLabel = "Menu",
+  showDesktop = true,
 }: {
   items: DockItem[];
   desktopClassName?: string;
@@ -81,10 +82,12 @@ export const FloatingDock = ({
   position?: DockPosition;
   mobilePosition?: DockPosition;
   menuLabel?: string;
+  // False when the page has its own desktop navigation and only needs the mobile menu.
+  showDesktop?: boolean;
 }) => {
   return (
     <>
-      <FloatingDockDesktop items={items} className={desktopClassName} position={position} />
+      {showDesktop && <FloatingDockDesktop items={items} className={desktopClassName} position={position} />}
       <FloatingDockMobile
         items={items}
         className={mobileClassName}

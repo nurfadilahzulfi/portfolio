@@ -15,6 +15,8 @@
     "label": "Mode gelap"
   },
   "nav": {
+    "label": "Navigasi utama",
+    "contact": "Kontak",
     "menu": "Buka menu",
     "home": "Beranda",
     "profile": "Profil",
@@ -56,21 +58,46 @@
     "gallery": "Tangkapan layar"
   },
   "about": {
-    "eyebrow": "SIAPA SAYA",
-    "photoAlt": "Meja kerja menghadap laut saat matahari terbenam",
-    "stats": {
-      "position": { "value": "IT Specialist Staff", "label": "di Tanimas Group" },
-      "fields": { "value": "Software", "label": "AI & Data" },
-      "featured": { "value": "AI", "label": "Engineer" },
-      "secondary": { "value": "Data", "label": "Scientist" }
-    },
-    "headline": "Membangun Software dan AI yang Mengubah Data Menjadi Keputusan.",
     "paragraphs": [
       "Saat ini saya bekerja sebagai IT Specialist Staff di Tanimas Group. Bidang yang saya tekuni mencakup software engineering, kecerdasan buatan (AI), dan data science.",
       "Mulai dari membangun aplikasi, melatih model, hingga menganalisis data, saya fokus pada solusi yang praktis, terukur, dan mudah dirawat."
     ],
-    "role": "Software & AI Engineer | Data Scientist",
-    "ctaQuestion": "Punya proyek atau ide yang ingin diwujudkan bersama?",
-    "ctaButton": "MARI BERKOLABORASI"
+    "role": "Software & AI Engineer | Data Scientist"
+  },
+  "home": {
+    "eyebrow": "Software & AI Engineer · Data Scientist",
+    "headline": [
+      { "lead": "Di balik setiap data, tersimpan", "emphasis": "cerita." },
+      { "lead": "Di balik setiap teknologi, ada peluang untuk mengubah", "emphasis": "masa depan." }
+    ],
+    "intro": "Saya percaya bahwa teknologi bukan sekadar tentang apa yang bisa dibangun, melainkan tentang perubahan apa yang bisa diciptakan. Melalui software, data, dan kecerdasan buatan, saya berupaya mengubah ide menjadi solusi dan kompleksitas menjadi sesuatu yang bermakna.",
+    "photoAlt": "Nur Fadilah Zulfi saat sidang skripsi, mengenakan selempang Politeknik Negeri Lhokseumawe",
+    "photoCaption": "Nur Fadilah Zulfi · S.Tr.Kom",
+    "facts": {
+      "now": "Saat ini",
+      "field": { "label": "Bidang", "value": "Software, AI & data science" },
+      "education": { "label": "Pendidikan", "value": "D4 Teknik Informatika, PNL" }
+    },
+    "proof": {
+      "kicker": "HRIS · Uji beban 100 pengguna",
+      "headline": { "lead": "Dari 19,9 detik menjadi", "emphasis": "52 milidetik." },
+      "body": "Median waktu muat halaman karyawan, setelah koneksi database dipakai ulang dan batas CPU tiap layanan dilonggarkan. Backend-nya dijaga 541 tes otomatis.",
+      "link": "Baca dokumentasi HRIS"
+    },
+    "projects": {
+      "headline": { "lead": "Proyek", "emphasis": "pilihan." },
+      "all": "Semua proyek"
+    },
+    "journey": {
+      "headline": { "lead": "Sejauh", "emphasis": "ini." }
+    },
+    "tools": {
+      "headline": { "lead": "Alat", "emphasis": "kerja." }
+    },
+    "closing": {
+      "headline": { "lead": "Punya ide yang ingin", "emphasis": "diwujudkan?" },
+      "body": "Ceritakan masalahnya, saya bantu cari solusi yang paling masuk akal.",
+      "cta": "Mari berkolaborasi"
+    }
   }
 }
