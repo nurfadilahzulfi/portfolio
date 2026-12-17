@@ -7,8 +7,8 @@ import { useOpening } from "@/components/opening";
 import { SPLASH } from "@/lib/splash";
 
 /**
- * The opening splash, adapted from the "Forge" hero: the name is struck letter by letter on a dark
- * anvil, sparks fly, the metal cools from white-hot through the Fajar orange, a molten ember drops
+ * The opening splash, adapted from the "Forge" hero: the name is struck letter by letter on an anvil
+ * in the page's own background (light or dark, so the hand-off never flashes), sparks fly, the metal cools from white-hot through the Fajar orange, a molten ember drops
  * last, then the name flies into the header and lands exactly on the logo's wordmark while the ember
  * becomes its sun. On phones, where the header shows only the logo symbol, the name is struck
  * smaller and faster, then fades while the ember flies on to become the symbol's sun.
@@ -22,14 +22,29 @@ type Stage = "dark" | "forge" | "handoff" | "skip" | "done";
 const STRIKE = 0.42;
 // The ember falls after the last letter.
 const DOT_DROP = 0.48;
-// Metal cooling: white-hot, orange, Fajar, then the light ink the name holds on the dark anvil.
-const COOLING = ["#FFF6DD", "#FFC285", "#E4572E", "#EDEDED"];
-const GLOW = [
-  "0 0 34px rgba(255,190,120,0.95)",
-  "0 0 22px rgba(228,87,46,0.6)",
-  "0 0 8px rgba(228,87,46,0.2)",
-  "0 0 0 rgba(228,87,46,0)",
-];
+// Metal cooling, per theme. Dark: white-hot, orange, Fajar, then the light ink the name holds on the
+// dark anvil. Light: white-hot would vanish on a light page, so the metal starts at a soft orange,
+// deepens through Fajar, and settles in the page's ink; its glow is a faint warm halo.
+const FORGE = {
+  dark: {
+    cooling: ["#FFF6DD", "#FFC285", "#E4572E", "#EDEDED"],
+    glow: [
+      "0 0 34px rgba(255,190,120,0.95)",
+      "0 0 22px rgba(228,87,46,0.6)",
+      "0 0 8px rgba(228,87,46,0.2)",
+      "0 0 0 rgba(228,87,46,0)",
+    ],
+  },
+  light: {
+    cooling: ["#F0805F", "#E4572E", "#B5401C", "#171717"],
+    glow: [
+      "0 0 18px rgba(228,87,46,0.35)",
+      "0 0 10px rgba(228,87,46,0.2)",
+      "0 0 4px rgba(228,87,46,0.08)",
+      "0 0 0 rgba(228,87,46,0)",
+    ],
+  },
+};
 const FLIGHT_EASE = [0.7, 0, 0.2, 1] as const;
 
 // Phones get the compact pace: quicker strikes, a shorter hold and flight, and fewer sparks.
@@ -124,6 +139,8 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
   const [ink, setInk] = useState<string | null>(null);
   // Phone layout: set before the first strike, from the same breakpoint that swaps the header logo.
   const [compact, setCompact] = useState(false);
+  // The theme the metal is forged for, read from the .dark class the theme script sets before paint.
+  const [palette, setPalette] = useState(FORGE.dark);
 
   const wordRef = useRef<HTMLDivElement>(null);
   const baselineRef = useRef<HTMLSpanElement>(null);
@@ -263,6 +280,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
 
     const begin = () => {
       setCompact(isCompact);
+      setPalette(html.classList.contains("dark") ? FORGE.dark : FORGE.light);
       setStage("forge");
       letters.forEach((letter, index) => {
         if (letter !== " ") later(plan.impactAt(index), () => jolt(2));
@@ -315,12 +333,13 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       onPointerDown={() => skipRef.current()}
       className="forge-splash fixed inset-0 z-[100] grid cursor-pointer place-items-center"
     >
-      {/* The dark lifts as the name leaves, uncovering the page already opening underneath. */}
+      {/* The anvil's ground, in the page's own background, lifts as the name leaves, uncovering the page
+          already opening underneath. */}
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: leaving ? 0 : 1 }}
         transition={{ duration: stage === "skip" ? 0.3 : flight * 0.85, ease: "easeInOut" }}
-        className="absolute inset-0 bg-[#0a0a0a]"
+        className="absolute inset-0 bg-background"
       />
 
       {/* Heat that builds with every strike and dies with the hand-off. */}
@@ -339,14 +358,14 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       >
         <div
           ref={wordRef}
-          className="forge-splash-word relative flex origin-top-left items-baseline font-sans font-semibold leading-none tracking-[-0.015em] text-[#EDEDED]"
+          className="forge-splash-word relative flex origin-top-left items-baseline font-sans font-semibold leading-none tracking-[-0.015em] text-foreground"
         >
           {/* The anvil: a faint line the letters are struck against. */}
           <motion.span
             initial={{ opacity: 0, scaleX: 0.4 }}
             animate={{ opacity: stage === "forge" ? 1 : 0, scaleX: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="absolute inset-x-[-6%] bottom-[0.02em] h-px bg-white/15"
+            className="absolute inset-x-[-6%] bottom-[0.02em] h-px bg-black/10 dark:bg-white/15"
           />
 
           {letters.map((letter, index) => (
@@ -362,7 +381,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
                         scaleX: 1,
                         scaleY: 1,
                         color: ink,
-                        textShadow: GLOW[3],
+                        textShadow: palette.glow[3],
                       }
                     : go
                       ? {
@@ -370,8 +389,8 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
                           y: ["-0.32em", "0em", "0em"],
                           scaleY: [1.1, 0.82, 1],
                           scaleX: [0.94, 1.14, 1],
-                          color: COOLING,
-                          textShadow: GLOW,
+                          color: palette.cooling,
+                          textShadow: palette.glow,
                         }
                       : { opacity: 0 }
                 }
@@ -436,7 +455,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
             letterSpacing: stage === "forge" ? "0.32em" : "0.5em",
           }}
           transition={{ duration: stage === "forge" ? 0.9 : 0.25, delay: stage === "forge" ? dotImpact - 0.1 : 0 }}
-          className="absolute top-[calc(100%+28px)] whitespace-nowrap font-mono text-[11px] uppercase text-[#A3A3A3]"
+          className="absolute top-[calc(100%+28px)] whitespace-nowrap font-mono text-[11px] uppercase text-stone-500 dark:text-[#A3A3A3]"
         >
           {eyebrow}
         </motion.p>

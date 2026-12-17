@@ -160,16 +160,37 @@ html[data-splash] .site-logo {
   }
 }
 
+/* Light theme: on a light page glowing light colours wash out, so the forge works in deeper orange
+   with only a faint halo. The dark theme below keeps the white-hot, glowing look. */
 .forge-splash-heat {
-  background: radial-gradient(circle, rgba(228, 87, 46, 0.16) 0%, rgba(228, 87, 46, 0.05) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(228, 87, 46, 0.1) 0%, rgba(228, 87, 46, 0.03) 38%, transparent 68%);
 }
 
 .forge-splash-flash {
-  background: radial-gradient(ellipse at center, rgba(255, 214, 160, 0.95) 0%, rgba(228, 87, 46, 0.55) 35%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(228, 87, 46, 0.7) 0%, rgba(240, 128, 95, 0.3) 35%, transparent 70%);
   filter: blur(2px);
 }
 
 .forge-spark {
+  background: #e4572e;
+  box-shadow: 0 0 4px rgba(228, 87, 46, 0.35);
+}
+
+/* The ember: the Fajar sun, still warm. */
+.forge-ember {
+  background: #e4572e;
+  box-shadow: 0 0 8px rgba(228, 87, 46, 0.3);
+}
+
+.dark .forge-splash-heat {
+  background: radial-gradient(circle, rgba(228, 87, 46, 0.16) 0%, rgba(228, 87, 46, 0.05) 38%, transparent 68%);
+}
+
+.dark .forge-splash-flash {
+  background: radial-gradient(ellipse at center, rgba(255, 214, 160, 0.95) 0%, rgba(228, 87, 46, 0.55) 35%, transparent 70%);
+}
+
+.dark .forge-spark {
   background: #ffd9a0;
   box-shadow:
     0 0 6px 1px rgba(255, 170, 90, 0.9),
@@ -177,7 +198,6 @@ html[data-splash] .site-logo {
 }
 
 /* The ember: the Fajar sun, still glowing. */
-.forge-ember {
-  background: #e4572e;
+.dark .forge-ember {
   box-shadow: 0 0 12px rgba(228, 87, 46, 0.55);
 }
