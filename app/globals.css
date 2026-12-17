@@ -105,7 +105,7 @@ body {
 
 /* ---------- Opening splash (components/forge-splash.tsx) ---------- */
 
-/* Skipped before first paint (phones, reduced motion, repeat visits): never shown. */
+/* Skipped before first paint (other pages, reduced motion): never shown. */
 html[data-nosplash] .forge-splash {
   display: none;
 }
@@ -113,6 +113,11 @@ html[data-nosplash] .forge-splash {
 /* The header logo waits hidden while the forged name flies in to take its place. */
 html[data-splash="on"] .site-logo {
   opacity: 0;
+}
+
+/* On landing it fades in under the forged name and ember, which already cover it exactly. */
+html[data-splash] .site-logo {
+  transition: opacity 0.3s ease;
 }
 
 /* If the app never hydrates, the splash still lifts itself so the page is never left covered. */
@@ -129,6 +134,13 @@ html[data-splash="on"] .site-logo {
 
 .forge-splash-word {
   font-size: clamp(56px, 7.2vw, 124px);
+}
+
+/* Phones: the name plus ember is about 7.9em wide, so it is sized to fit the screen with a margin. */
+@media (max-width: 639.98px) {
+  .forge-splash-word {
+    font-size: clamp(30px, calc((100vw - 48px) / 8.2), 56px);
+  }
 }
 
 .forge-splash-heat {

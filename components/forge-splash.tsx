@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
-import { LOGO_GEOMETRY } from "@/components/logo";
+import { LOGO_GEOMETRY, SYMBOL_GEOMETRY } from "@/components/logo";
 import { useOpening } from "@/components/opening";
 import { SPLASH } from "@/lib/splash";
 
@@ -10,8 +10,10 @@ import { SPLASH } from "@/lib/splash";
  * The opening splash, adapted from the "Forge" hero: the name is struck letter by letter on a dark
  * anvil, sparks fly, the metal cools from white-hot through the Fajar orange, a molten ember drops
  * last, then the name flies into the header and lands exactly on the logo's wordmark while the ember
- * becomes its sun. Desktop only, on every full load of the home page (a refresh included; moving
- * between pages inside the site does not replay it); any key or click skips it.
+ * becomes its sun. On phones, where the header shows only the logo symbol, the name is struck
+ * smaller and faster, then fades while the ember flies on to become the symbol's sun.
+ * It plays on every full load of the home page (a refresh included; moving between pages inside the
+ * site does not replay it); any key, click or tap skips it.
  */
 
 type Stage = "dark" | "forge" | "handoff" | "skip" | "done";
@@ -30,12 +32,16 @@ const GLOW = [
 ];
 const FLIGHT_EASE = [0.7, 0, 0.2, 1] as const;
 
-const timings = (letters: string[]) => {
-  const strikeAt = (index: number) => SPLASH.firstStrike + index * SPLASH.strikeEvery;
+// Phones get the compact pace: quicker strikes, a shorter hold and flight, and fewer sparks.
+const paceFor = (compact: boolean) => (compact ? SPLASH.compact : SPLASH);
+
+const timings = (letters: string[], compact: boolean) => {
+  const pace = paceFor(compact);
+  const strikeAt = (index: number) => SPLASH.firstStrike + index * pace.strikeEvery;
   const impactAt = (index: number) => strikeAt(index) + STRIKE * 0.35;
   const dotAt = strikeAt(letters.length) + 0.06;
   const dotImpact = dotAt + DOT_DROP;
-  return { strikeAt, impactAt, dotAt, dotImpact, handoffAt: dotImpact + SPLASH.hold };
+  return { strikeAt, impactAt, dotAt, dotImpact, handoffAt: dotImpact + pace.hold, flight: pace.flight, sparks: pace.sparks };
 };
 
 // Same sparks on every load: a seeded hash instead of Math.random, which would break hydration.
@@ -116,6 +122,8 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
   const [stage, setStage] = useState<Stage>("dark");
   // The ink the name cools to as it lands: the header logo's colour in the current theme.
   const [ink, setInk] = useState<string | null>(null);
+  // Phone layout: set before the first strike, from the same breakpoint that swaps the header logo.
+  const [compact, setCompact] = useState(false);
 
   const wordRef = useRef<HTMLDivElement>(null);
   const baselineRef = useRef<HTMLSpanElement>(null);
@@ -128,7 +136,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
   const { open: openPage } = useOpening();
 
   const letters = name.split("");
-  const { strikeAt, impactAt, dotAt, dotImpact, handoffAt } = timings(letters);
+  const { strikeAt, impactAt, dotAt, dotImpact, handoffAt, flight, sparks } = timings(letters, compact);
   const go = stage === "forge" || stage === "handoff";
 
   useEffect(() => {
@@ -149,17 +157,23 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       html.removeAttribute("data-splash");
       setStage("done");
     };
-    const skipped =
-      html.hasAttribute("data-nosplash") ||
-      window.matchMedia(`(max-width: ${SPLASH.skipBelow - 0.02}px)`).matches;
+    // On landing the header logo fades in under the name and ember, which sit exactly on top of it,
+    // so only the parts the splash does not draw (the arch) appear; then the splash goes.
+    const land = () => {
+      html.setAttribute("data-splash", "land");
+      later(0.3, finish);
+    };
 
-    if (reduceMotion || skipped) {
+    if (reduceMotion || html.hasAttribute("data-nosplash")) {
       later(0, () => {
         open();
         finish();
       });
       return () => timers.forEach((timer) => window.clearTimeout(timer));
     }
+
+    const isCompact = window.matchMedia(`(max-width: ${SPLASH.compact.below - 0.02}px)`).matches;
+    const plan = timings(letters, isCompact);
 
     // Hides the header logo while the forged name flies in to take its place.
     html.setAttribute("data-splash", "on");
@@ -172,15 +186,39 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       const word = wordRef.current;
       const baseline = baselineRef.current;
       const ember = emberRef.current;
-      const logo = document.querySelector<SVGSVGElement>('[data-splash-target="logo"]');
+      const logo = document.querySelector<SVGSVGElement>(
+        isCompact ? '[data-splash-target="symbol"]' : '[data-splash-target="logo"]',
+      );
       const target = logo?.getBoundingClientRect();
+      const options = { duration: plan.flight, ease: FLIGHT_EASE };
 
       setInk(logo ? getComputedStyle(logo).color : null);
       setStage("handoff");
       open();
 
-      if (!word || !baseline || !logo || !target || target.width === 0) {
+      if (!word || !baseline || !ember || !logo || !target || target.width === 0) {
         later(0.4, finish);
+        return;
+      }
+
+      // Phones: the name stays where it is and fades (see the letters below); the ember flies alone
+      // to the symbol's sun, and its lower half is clipped away to leave the half disc.
+      if (isCompact) {
+        const S = SYMBOL_GEOMETRY;
+        const k = target.height / S.viewBox.height;
+        const e = ember.getBoundingClientRect();
+        const sunX = target.left + (S.sun.cx - S.viewBox.x) * k;
+        const sunY = target.top + (S.sun.cy - S.viewBox.y) * k;
+        animate(
+          ember,
+          {
+            x: sunX - (e.left + e.width / 2),
+            y: sunY - (e.top + e.height / 2),
+            scale: (2 * S.sun.r * k) / e.width,
+            clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 50% 0%)"],
+          },
+          options,
+        ).then(land);
         return;
       }
 
@@ -194,31 +232,28 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       const base = baseline.getBoundingClientRect().top;
       const x = penX - from.left;
       const y = penY - from.top - scale * (base - from.top);
-      const options = { duration: SPLASH.flight, ease: FLIGHT_EASE };
 
-      animate(word, { x: [0, x], y: [0, y], scale: [1, scale] }, options).then(finish);
+      animate(word, { x: [0, x], y: [0, y], scale: [1, scale] }, options).then(land);
 
       // The ember flies to the sun: it moves inside the scaling name, so its own move is in the
       // name's local units. On landing its lower half is clipped away, leaving the half-disc sun.
-      if (ember) {
-        const e = ember.getBoundingClientRect();
-        const cx = e.left + e.width / 2;
-        const cy = e.top + e.height / 2;
-        const landX = from.left + x + scale * (cx - from.left);
-        const landY = from.top + y + scale * (cy - from.top);
-        const sunX = target.left + (G.sun.cx - G.viewBox.x) * k;
-        const sunY = target.top + (G.sun.cy - G.viewBox.y) * k;
-        animate(
-          ember,
-          {
-            x: (sunX - landX) / scale,
-            y: (sunY - landY) / scale,
-            scale: (2 * G.sun.r * k) / (e.width * scale),
-            clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 50% 0%)"],
-          },
-          options,
-        );
-      }
+      const e = ember.getBoundingClientRect();
+      const cx = e.left + e.width / 2;
+      const cy = e.top + e.height / 2;
+      const landX = from.left + x + scale * (cx - from.left);
+      const landY = from.top + y + scale * (cy - from.top);
+      const sunX = target.left + (G.sun.cx - G.viewBox.x) * k;
+      const sunY = target.top + (G.sun.cy - G.viewBox.y) * k;
+      animate(
+        ember,
+        {
+          x: (sunX - landX) / scale,
+          y: (sunY - landY) / scale,
+          scale: (2 * G.sun.r * k) / (e.width * scale),
+          clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 50% 0%)"],
+        },
+        options,
+      );
     };
 
     // A hammer blow jolts the whole frame by a couple of pixels.
@@ -227,12 +262,13 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
     };
 
     const begin = () => {
+      setCompact(isCompact);
       setStage("forge");
       letters.forEach((letter, index) => {
-        if (letter !== " ") later(impactAt(index), () => jolt(2));
+        if (letter !== " ") later(plan.impactAt(index), () => jolt(2));
       });
-      later(dotImpact, () => jolt(3.5));
-      later(handoffAt, handoff);
+      later(plan.dotImpact, () => jolt(3.5));
+      later(plan.handoffAt, handoff);
     };
 
     // Wait for Geist, so the letters are struck in the logo's font rather than swapped mid-strike.
@@ -245,7 +281,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
     document.fonts.ready.then(() => !cancelled && start());
     later(0.7, start);
 
-    // Any key or click skips: the splash simply fades, since a half-struck name should not fly.
+    // Any key, click or tap skips: the splash simply fades, since a half-struck name should not fly.
     const skip = () => {
       if (handed) return;
       handed = true;
@@ -283,7 +319,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: leaving ? 0 : 1 }}
-        transition={{ duration: stage === "skip" ? 0.3 : SPLASH.flight * 0.85, ease: "easeInOut" }}
+        transition={{ duration: stage === "skip" ? 0.3 : flight * 0.85, ease: "easeInOut" }}
         className="absolute inset-0 bg-[#0a0a0a]"
       />
 
@@ -319,7 +355,15 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
                 initial={{ opacity: 0 }}
                 animate={
                   stage === "handoff" && ink
-                    ? { opacity: 1, y: "0em", scaleX: 1, scaleY: 1, color: ink, textShadow: GLOW[3] }
+                    ? {
+                        // Phones: the name lifts away and fades; elsewhere it cools to the logo's ink as it lands.
+                        opacity: compact ? 0 : 1,
+                        y: compact ? "-0.18em" : "0em",
+                        scaleX: 1,
+                        scaleY: 1,
+                        color: ink,
+                        textShadow: GLOW[3],
+                      }
                     : go
                       ? {
                           opacity: 1,
@@ -333,7 +377,9 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
                 }
                 transition={
                   stage === "handoff"
-                    ? { duration: SPLASH.flight, ease: FLIGHT_EASE }
+                    ? compact
+                      ? { duration: flight * 0.6, ease: "easeOut", delay: index * 0.015 }
+                      : { duration: flight, ease: FLIGHT_EASE }
                     : {
                         opacity: { duration: 0.05, delay: strikeAt(index) },
                         y: { duration: STRIKE, delay: strikeAt(index), times: [0, 0.35, 1], ease: "easeOut" },
@@ -357,7 +403,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
                     transition={{ duration: 0.5, delay: impactAt(index), times: [0, 0.15, 1] }}
                     className="forge-splash-flash absolute inset-x-[-25%] bottom-[-0.08em] h-[0.16em]"
                   />
-                  <Sparks seed={index + 1} count={SPLASH.sparks} at={impactAt(index)} go={go} />
+                  <Sparks seed={index + 1} count={sparks} at={impactAt(index)} go={go} />
                 </>
               )}
             </span>
@@ -379,7 +425,7 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
             >
               <span ref={emberRef} className="forge-ember block size-[0.22em] rounded-full" />
             </motion.span>
-            <Sparks seed={99} count={SPLASH.sparks * 2} at={dotImpact} go={go} />
+            <Sparks seed={99} count={sparks * 2} at={dotImpact} go={go} />
           </span>
         </div>
 

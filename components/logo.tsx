@@ -15,6 +15,12 @@ export const LOGO_GEOMETRY = {
   sun: { cx: 62.86, cy: 188, r: 31.43 },
 } as const;
 
+// The same for the symbol on its own (the phone header), so the splash's ember can land on its sun.
+export const SYMBOL_GEOMETRY = {
+  viewBox: { x: 40, y: 42, width: 176, height: 168 },
+  sun: { cx: 128, cy: 210, r: 44 },
+} as const;
+
 type LogoProps = {
   title: string;
   className?: string;
@@ -35,7 +41,7 @@ function SymbolPaths() {
 // Simbol saja, untuk ruang sempit (header di layar HP).
 export function LogoSymbol({ title, className }: LogoProps) {
   return (
-    <svg viewBox="40 42 176 168" role="img" aria-label={title} className={className}>
+    <svg viewBox="40 42 176 168" role="img" aria-label={title} className={className} data-splash-target="symbol">
       <SymbolPaths />
     </svg>
   );
