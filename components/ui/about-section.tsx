@@ -1,5 +1,6 @@
 "use client";
 
+import { useOpening } from "@/components/opening";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { profile } from "@/content/profile";
@@ -13,6 +14,8 @@ type AboutSectionProps = {
 
 export default function AboutSection3({ content }: AboutSectionProps) {
   const heroRef = useRef<HTMLDivElement>(null);
+  // The headline's reveal waits for the opening splash to hand over.
+  const { opened } = useOpening();
   const { stats } = content;
   const revealVariants = {
     visible: (i: number) => ({
@@ -151,6 +154,7 @@ export default function AboutSection3({ content }: AboutSectionProps) {
           <div className="md:col-span-2">
             <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-semibold text-gray-900 dark:text-gray-50 mb-8">
               <VerticalCutReveal
+                autoStart={opened}
                 splitBy="words"
                 staggerDuration={0.1}
                 staggerFrom="first"

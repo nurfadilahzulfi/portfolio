@@ -5,6 +5,16 @@
 
 const DAWN = "#E4572E";
 
+// Where things sit inside the horizontal logo's viewBox, so the splash (components/forge-splash.tsx)
+// can land the forged name and ember exactly on the wordmark and the sun.
+export const LOGO_GEOMETRY = {
+  viewBox: { x: 0, y: 64, width: 798, height: 128 },
+  // Pen origin and baseline of the wordmark, and its size (Geist SemiBold, tracking -0.015em).
+  wordmark: { x: 157.14, baseline: 188, fontSize: 84.51 },
+  // The sun: a half disc standing on the baseline.
+  sun: { cx: 62.86, cy: 188, r: 31.43 },
+} as const;
+
 type LogoProps = {
   title: string;
   className?: string;
@@ -34,7 +44,7 @@ export function LogoSymbol({ title, className }: LogoProps) {
 // Logo horizontal: simbol + nama, garis dasar nama sejajar dengan cakrawala matahari.
 export function Logo({ title, className }: LogoProps) {
   return (
-    <svg viewBox="0 64 798 128" role="img" aria-label={title} className={className}>
+    <svg viewBox="0 64 798 128" role="img" aria-label={title} className={className} data-splash-target="logo">
       <g transform="translate(-28.57 38.00) scale(0.7143)">
         <SymbolPaths />
       </g>

@@ -9,6 +9,7 @@ import {
   type Variants,
 } from "framer-motion";
 import type { ElementType, RefObject } from "react";
+import { useOpening } from "@/components/opening";
 
 type TimelineContentProps<T extends keyof HTMLElements> = {
   as?: T;
@@ -38,10 +39,12 @@ export function TimelineContent<T extends keyof HTMLElements = "div">({
 }: TimelineContentProps<T>) {
   const isInView = useInView(timelineRef, { once });
   const reduceMotion = useReducedMotion();
+  // Holds the entrance while the opening splash is still forging the name.
+  const { opened } = useOpening();
   const MotionTag = motion[as ?? "div"] as ElementType;
 
   // Visitors who ask for reduced motion get the content immediately.
-  const state = reduceMotion || isInView ? "visible" : "hidden";
+  const state = reduceMotion || (opened && isInView) ? "visible" : "hidden";
 
   return (
     <MotionTag

@@ -102,3 +102,53 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
+
+/* ---------- Opening splash (components/forge-splash.tsx) ---------- */
+
+/* Skipped before first paint (phones, reduced motion, repeat visits): never shown. */
+html[data-nosplash] .forge-splash {
+  display: none;
+}
+
+/* The header logo waits hidden while the forged name flies in to take its place. */
+html[data-splash="on"] .site-logo {
+  opacity: 0;
+}
+
+/* If the app never hydrates, the splash still lifts itself so the page is never left covered. */
+.forge-splash {
+  animation: forge-splash-failsafe 0.4s ease 8s forwards;
+}
+
+@keyframes forge-splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.forge-splash-word {
+  font-size: clamp(56px, 7.2vw, 124px);
+}
+
+.forge-splash-heat {
+  background: radial-gradient(circle, rgba(228, 87, 46, 0.16) 0%, rgba(228, 87, 46, 0.05) 38%, transparent 68%);
+}
+
+.forge-splash-flash {
+  background: radial-gradient(ellipse at center, rgba(255, 214, 160, 0.95) 0%, rgba(228, 87, 46, 0.55) 35%, transparent 70%);
+  filter: blur(2px);
+}
+
+.forge-spark {
+  background: #ffd9a0;
+  box-shadow:
+    0 0 6px 1px rgba(255, 170, 90, 0.9),
+    0 0 14px 2px rgba(228, 87, 46, 0.45);
+}
+
+/* The ember: the Fajar sun, still glowing. */
+.forge-ember {
+  background: #e4572e;
+  box-shadow: 0 0 12px rgba(228, 87, 46, 0.55);
+}

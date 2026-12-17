@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClickSounds } from "@/components/click-sounds";
+import { ForgeSplash } from "@/components/forge-splash";
 import { InlineScript } from "@/components/inline-script";
+import { OpeningProvider } from "@/components/opening";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
 import { locales } from "@/lib/i18n";
+import { splashInitScript } from "@/lib/splash";
 import { themeInitScript } from "@/lib/theme";
 import { getDictionary, getLocale } from "./dictionaries";
 import "../globals.css";
@@ -42,11 +45,16 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <head>
         <InlineScript html={themeInitScript} />
+        <InlineScript html={splashInitScript} />
       </head>
       <body className="min-h-full flex flex-col">
-        <ClickSounds />
-        <SiteHeader locale={locale} dict={dict} />
-        {children}
+        {/* The splash holds the page's entrances until it hands over (see components/opening.tsx). */}
+        <OpeningProvider>
+          <ClickSounds />
+          <SiteHeader locale={locale} dict={dict} />
+          {children}
+          <ForgeSplash name={profile.name} eyebrow={dict.splash.eyebrow} />
+        </OpeningProvider>
       </body>
     </html>
   );

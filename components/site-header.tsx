@@ -22,7 +22,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
     <header className="relative z-50 px-4 pt-4" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         {/* Full logo from sm up; on phones only the symbol, so the language and theme controls still fit. */}
-        <Link href={`/${locale}`} className="shrink-0 text-foreground">
+        <Link href={`/${locale}`} className="site-logo shrink-0 text-foreground">
           <LogoSymbol title={profile.name} className="h-8 w-auto sm:hidden" />
           <Logo title={profile.name} className="hidden h-7 w-auto sm:block" />
         </Link>
