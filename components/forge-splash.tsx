@@ -10,7 +10,8 @@ import { SPLASH } from "@/lib/splash";
  * The opening splash, adapted from the "Forge" hero: the name is struck letter by letter on a dark
  * anvil, sparks fly, the metal cools from white-hot through the Fajar orange, a molten ember drops
  * last, then the name flies into the header and lands exactly on the logo's wordmark while the ember
- * becomes its sun. Desktop only, once per session; any key or click skips it.
+ * becomes its sun. Desktop only, on every full load of the home page (a refresh included; moving
+ * between pages inside the site does not replay it); any key or click skips it.
  */
 
 type Stage = "dark" | "forge" | "handoff" | "skip" | "done";
@@ -148,26 +149,11 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       html.removeAttribute("data-splash");
       setStage("done");
     };
-    // Played through or skipped, it counts as seen for the rest of the session.
-    const markSeen = () => {
-      try {
-        sessionStorage.setItem(SPLASH.storageKey, "1");
-      } catch {
-        // Storage can be blocked; the splash just plays again next time.
-      }
-    };
-
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SPLASH.storageKey) === "1";
-    } catch {
-      seen = false;
-    }
     const skipped =
       html.hasAttribute("data-nosplash") ||
       window.matchMedia(`(max-width: ${SPLASH.skipBelow - 0.02}px)`).matches;
 
-    if (reduceMotion || seen || skipped) {
+    if (reduceMotion || skipped) {
       later(0, () => {
         open();
         finish();
@@ -182,7 +168,6 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
     const handoff = () => {
       if (handed) return;
       handed = true;
-      markSeen();
 
       const word = wordRef.current;
       const baseline = baselineRef.current;
@@ -265,7 +250,6 @@ export function ForgeSplash({ name, eyebrow }: ForgeSplashProps) {
       if (handed) return;
       handed = true;
       started = true;
-      markSeen();
       timers.forEach((timer) => window.clearTimeout(timer));
       timers.length = 0;
       setStage("skip");
